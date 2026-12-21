@@ -25,6 +25,9 @@ def read(name):
 @lru_cache(maxsize=1)
 def index():
     result = {}
+    reviews = Path(__file__).resolve().parents[1] / "data" / "manacost.json"
+    aliases = {(x["context"], x["en"]): x["previousRu"]
+               for x in json.loads(reviews.read_text(encoding="utf-8")) if "previousRu" in x}
     for context, table in [(None, "glossary"), *TABLES.items()]:
         for row in read(table):
             keys = [row["en"], row["ru"]]
@@ -34,6 +37,8 @@ def index():
                     row["sourceRu"] = row["ru"]
                     row["ru"] = SPELLINGS[row["id"]]
                     keys.append(row["ru"])
+            elif (row["context"], row["en"]) in aliases:
+                keys.append(aliases[row["context"], row["en"]])
             for key in set(map(normalize, keys)):
                 result.setdefault(key, []).append((context or row["context"], row))
     return result
