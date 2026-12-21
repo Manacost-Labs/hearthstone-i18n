@@ -50,7 +50,12 @@ class DictionaryTest(unittest.TestCase):
     def test_context(self):
         for term, ctx, expected in [
             ("combo", "keyword", "Серия приемов"), ("combo", "article", "комбинация"),
-            ("Location", "game", "Область"), ("Location", "article", "локация"),
+            ("Location", "game", "Область"), ("Location", "article", "область"),
+            ("matchup", "article", "матч-ап"),
+            ("matchup spread", "article", "разброс матч-апов"),
+            ("Discover Hunter", "archetype", "Охотник на раскопке"),
+            ("Excavate Rogue", "archetype", "Разбойник на добыче"),
+            ("late game", "article", "лейтгейм"),
             ("Discover", "keyword", "Раскопка"), ("Rush", "keyword", "Натиск"),
             ("Charge", "keyword", "Рывок"), ("Poisonous", "keyword", "Яд"),
             ("Venomous", "keyword", "Токсичность"), ("Questline", "keyword", "Задание"),
